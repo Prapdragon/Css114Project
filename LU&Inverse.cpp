@@ -4,6 +4,60 @@
 #include <iomanip>
 using namespace std;
 
+//Gauss Elimination with Pivoting
+void gaussEliminationPivoting(int n, vector<vector<double>> A, vector<double> b) {
+    for (int i = 0; i < n; i++) {
+        int pivot = i;
+        for (int j = i + 1; j < n; j++) {
+            if (abs(A[j][i]) > abs(A[pivot][i])) pivot = j;
+        }
+        swap(A[i], A[pivot]);
+        swap(b[i], b[pivot]);
+
+        for (int k = i + 1; k < n; k++) {
+            double factor = A[k][i] / A[i][i];
+            for (int j = i; j < n; j++) {
+                A[k][j] -= factor * A[i][j];
+            }
+            b[k] -= factor * b[i];
+        }
+    }
+
+    vector<double> x(n);
+    for (int i = n - 1; i >= 0; i--) {
+        x[i] = b[i];
+        for (int j = i + 1; j < n; j++) {
+            x[i] -= A[i][j] * x[j];
+        }
+        x[i] /= A[i][i];
+    }
+
+    cout << "Gauss Elimination Result: ";
+    for (double val : x) cout << fixed << setprecision(2) << val << " ";
+    cout << endl;
+}
+
+//Gauss-Jordan Elimination
+void gaussJordan(int n, vector<vector<double>> A, vector<double> b) {
+    for (int i = 0; i < n; i++) {
+        double divisor = A[i][i];
+        for (int j = i; j < n; j++) A[i][j] /= divisor;
+        b[i] /= divisor;
+
+        for (int k = 0; k < n; k++) {
+            if (k != i) {
+                double factor = A[k][i];
+                for (int j = i; j < n; j++) A[k][j] -= factor * A[i][j];
+                b[k] -= factor * b[i];
+            }
+        }
+    }
+    
+    cout << "Gauss-Jordan Result: ";
+    for (double val : b) cout << fixed << setprecision(4) << val << " ";
+    cout << endl;
+}
+
 void LUFactorization(int n, vector<vector<double>> A, vector<double> B) {
 
     vector<vector<double>> L(n, vector<double>(n, 0));
@@ -165,8 +219,10 @@ int main() {
         {4, 3, 5},
         {6, 5, 5},
     };
-    vector<double> B = {1, 1, -3};
-    // LUFactorization(n, A, B);
+    vector<double> b = {1, 1, -3};
+    gaussEliminationPivoting(n, A, b);
+    gaussJordan(n, A, b);
+    LUFactorization(n, A, b);
 
     // โจทย์2 LU
     int n2 = 4;
@@ -176,9 +232,13 @@ int main() {
         {3, 2, -3, -4},
         {-1, -4, 1, 1}
     };
-    vector<double> D = {9, 10, 6, 6};
-    LUFactorization(n2, C, D);
-    //โจทย์ขอ 3
+    vector<double> d = {9, 10, 6, 6};
+
+    gaussEliminationPivoting(n2, C, d);
+    gaussJordan(n2, C, d);
+    LUFactorization(n2, C, d);
+    
+    //โจทย์ข้อ 3
     vector<vector<double>> E = {
         {1, 2, 3},
         {-1, -1, -1},
