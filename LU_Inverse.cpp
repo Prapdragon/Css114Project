@@ -178,8 +178,21 @@ int main() {
     };
     vector<double> D = {9, 10, 6, 6};
     LUFactorization(n2, C, D);
+    //ข้อ 3
+    vector<vector<double>> F ={
+        {1, 2, 3},
+        {-1, 1, -1},
+        {0, -2, 3}
+    };
+    vector<vector<double>> invA = inverseMatrix(F);
+    // แสดงผล
+    if (invA.empty()) {
+        cout << "Cannot compute inverse. Matrix is singular.\n";
+    } else {
+        printMatrix(invA);
+    }
 
-    //โจทย์ขอ 3
+    //โจทย์ข้อ 4
     vector<vector<double>> E = {
         {1, 2, 3},
         {-1, -1, -1},
@@ -187,13 +200,13 @@ int main() {
     };
 
     // คำนวณ inverse
-    vector<vector<double>> invA = inverseMatrix(E);
+    vector<vector<double>> invA1 = inverseMatrix(E);
 
     // แสดงผล
-    if (invA.empty()) {
+    if (invA1.empty()) {
         cout << "Cannot compute inverse. Matrix is singular.\n";
     } else {
-        printMatrix(invA);
+        printMatrix(invA1);
     }
     return 0;
 }
